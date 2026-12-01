@@ -3,9 +3,31 @@ import streamlit as st
 
 st.set_page_config(page_title="Panel PIB México - INEGI", layout="wide")
 
-html_path = Path("panel de control/index.html")
+base = Path("dashboard")
+html_path = base / "index.html"
+
 if html_path.exists():
-    html_content = html_path.read_text(encoding="utf-8")
-    st.components.v1.html(html_content, height=950, scrolling=True)
+    html = html_path.read_text(encoding="utf-8")
+    css_path = base / "styles.css"
+    js_data_path = base / "data.js"
+    js_app_path = base / "app.js"
+
+    if css_path.exists():
+        html = html.replace(
+            '<link rel="stylesheet" href="styles.css">',
+            f"<style>{css_path.read_text(encoding='utf-8')}</style>",
+        )
+    if js_data_path.exists():
+        html = html.replace(
+            '<script src="data.js"></script>',
+            f"<script>{js_data_path.read_text(encoding='utf-8')}</script>",
+        )
+    if js_app_path.exists():
+        html = html.replace(
+            '<script src="app.js"></script>',
+            f"<script>{js_app_path.read_text(encoding='utf-8')}</script>",
+        )
+
+    st.components.v1.html(html, height=1100, scrolling=True)
 else:
-    st.error("No se encontró panel de control/index.html en el repositorio.")
+    st.error("No se encontró dashboard/index.html en el repositorio.")
