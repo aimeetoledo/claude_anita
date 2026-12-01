@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIB México · Cuentas Nacionales</title>
+  <meta name="description" content="Dashboard del Producto Interno Bruto trimestral de México, series originales del INEGI, base 2018.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>Cuentas Nacionales · INEGI</span>
+        <span>Actualizado <span id="updated">23 nov 2026</span></span>
+      </div>
+      <hr class="rule rule-thick">
+      <div class="masthead-main">
+        <h1>Producto Interno Bruto Trimestral</h1>
+        <p class="deck">México · Series originales, millones de pesos anualizados · Base 2018. Del primer trimestre de 1993 al tercer trimestre de 2026.</p>
+      </div>
+      <hr class="rule">
+    </header>
+
+    <main id="contenido">
+      <section class="kpis" aria-label="Cifras principales">
+        <article class="kpi kpi-hero">
+          <p class="kpi-label">PIB real · <span id="kpi-period">2026 T3</span></p>
+          <p class="kpi-value" id="kpi-real-level">—</p>
+          <p class="kpi-unit">billones de pesos de 2018</p>
+          <p class="kpi-delta" id="kpi-real-yoy"></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Variación trimestral</p>
+          <p class="kpi-value" id="kpi-qoq">—</p>
+          <p class="kpi-unit">PIB real vs. trimestre anterior</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">PIB nominal · <span id="kpi-period-2">2026 T3</span></p>
+          <p class="kpi-value" id="kpi-nominal-level">—</p>
+          <p class="kpi-unit">billones de pesos corrientes</p>
+          <p class="kpi-delta" id="kpi-nominal-yoy"></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Actividades terciarias</p>
+          <p class="kpi-value" id="kpi-tertiary">—</p>
+          <p class="kpi-unit">del PIB real · servicios y comercio</p>
+        </article>
+      </section>
+
+      <section class="controls" aria-label="Filtros de la visualización">
+        <div class="control-group">
+          <span class="control-label" id="lbl-series">Serie</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-series">
+            <button type="button" data-series="real" aria-pressed="true">Precios de 2018</button>
+            <button type="button" data-series="nominal" aria-pressed="false">Precios corrientes</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" id="lbl-range">Periodo</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-range">
+            <button type="button" data-range="5" aria-pressed="false">5 años</button>
+            <button type="button" data-range="10" aria-pressed="true">10 años</button>
+            <button type="button" data-range="20" aria-pressed="false">20 años</button>
+            <button type="button" data-range="max" aria-pressed="false">Máximo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="line-title">
+        <header class="panel-head">
+          <p class="kicker">Serie trimestral · <span id="line-range">últimos 10 años</span></p>
+          <h2 id="line-title">PIB real</h2>
+          <p class="standfirst" id="line-caption">Nivel trimestral en billones de pesos de 2018, series anualizadas.</p>
+        </header>
+        <p class="visually-hidden" id="line-help">Gráfica interactiva. Usa las flechas izquierda y derecha para recorrer los trimestres; Inicio y Fin saltan a los extremos.</p>
+        <div class="chart" id="line-chart"></div>
+        <div class="visually-hidden" id="line-live" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="growth-title">
+        <header class="panel-head">
+          <p class="kicker">Años completos</p>
+          <h2 id="growth-title">Crecimiento real</h2>
+          <p class="standfirst" id="growth-caption">Variación porcentual anual del PIB real.</p>
+        </header>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch swatch-pos" aria-hidden="true"></span>Crecimiento</span>
+          <span class="legend-item"><span class="swatch swatch-neg" aria-hidden="true"></span>Contracción</span>
+        </div>
+        <div class="chart" id="growth-chart"></div>
+        <p class="visually-hidden" id="growth-help">Gráfica de barras interactiva. Cada barra se puede enfocar con el tabulador para leer su valor.</p>
+        <div class="visually-hidden" id="growth-live" aria-live="polite"></div>
+
+        <details class="data-view" id="data-view">
+          <summary>Ver los datos</summary>
+          <div id="data-view-body"></div>
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="sector-title">
+        <header class="panel-head">
+          <p class="kicker">Contribución al crecimiento · <span id="table-period">2026 T3</span></p>
+          <h2 id="sector-title">Quién empuja y quién frena la economía</h2>
+          <p class="standfirst" id="sector-caption">Aportación de cada actividad al crecimiento anual del PIB real, en puntos porcentuales.</p>
+        </header>
+        <div class="table-scroll">
+          <table class="sector-table" id="sector-table">
+            <caption class="visually-hidden">Peso en el PIB, variación anual y contribución por actividad económica en el último trimestre disponible.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Actividad</th>
+                <th scope="col" class="num col-share" id="th-share">Peso del PIB real (%)</th>
+                <th scope="col" class="num col-yoy">Var. anual (%)</th>
+                <th scope="col" class="num">Contribución (pp)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-note">Los grupos muestran la suma de sus actividades. La suma de parciales puede no coincidir con el total por redondeo. Cifras preliminares para 2026.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="source"><strong>Fuente:</strong> INEGI. Sistema de Cuentas Nacionales de México. Producto Interno Bruto Trimestral. <a href="https://www.inegi.org.mx/temas/pib/" target="_blank" rel="noopener">inegi.org.mx/temas/pib</a>.</p>
+      <p>Series originales, cifras anualizadas. 2024 y 2025 revisadas; 2026 preliminar. Última actualización: <span id="footer-updated">23 de noviembre de 2026</span>.</p>
+      <p>Elaborado a partir de los tabulados PIBT, base 2018. Las variaciones trimestrales se calculan sobre niveles anualizados; las anuales corresponden a la serie original del INEGI.</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
